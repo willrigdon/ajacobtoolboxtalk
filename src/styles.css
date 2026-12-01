@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #efe8dc;
+  --color-surface: #fffdf8;
+  --color-ink: #1c1915;
+  --color-muted: #6b6258;
+  --color-line: #d9d0c3;
+  --color-brick: #9a3412;
+  --color-brick-ink: #fff7ed;
+  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-script: "Great Vibes", "Segoe Script", "Brush Script MT", cursive;
+  --radius-lg: 0.75rem;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background: var(--color-bg);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  input,
+  textarea {
+    scroll-margin-bottom: 8rem;
+  }
+}
+
+.page-pad {
+  padding-bottom: calc(7.5rem + env(safe-area-inset-bottom));
+}
+
+.dock {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] .chevron {
+  transform: rotate(180deg);
+}
